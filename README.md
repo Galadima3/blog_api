@@ -2,6 +2,8 @@
 
 A RESTful blog API built with Rust, Axum, and PostgreSQL.
 
+> 🗺️ Built as a solution to the [Blogging Platform API](https://roadmap.sh/projects/blogging-platform-api) project on [roadmap.sh](https://roadmap.sh).
+
 ## Tech Stack
 
 - **[Axum](https://github.com/tokio-rs/axum)** — Web framework
@@ -11,7 +13,7 @@ A RESTful blog API built with Rust, Axum, and PostgreSQL.
 - **[Chrono](https://github.com/chronotope/chrono)** — Timestamp handling
 - **[Anyhow](https://github.com/dtolnay/anyhow) / [Thiserror](https://github.com/dtolnay/thiserror)** — Error handling
 - **[Dotenvy](https://github.com/allan2/dotenvy)** — Environment variable loading
-
+- **[Tracing](https://github.com/tokio-rs/tracing)** — Structured logging
 
 ---
 
@@ -52,8 +54,8 @@ cargo install sqlx-cli --no-default-features --features postgres
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/Galadima3/blog_api.git
-cd blog_api
+git clone https://github.com/your-username/blog-api.git
+cd blog-api
 ```
 
 2. **Configure environment variables**
@@ -66,6 +68,7 @@ Edit `.env` with your values:
 
 ```env
 DATABASE_URL=postgres://myapp_user:password@localhost:5432/mydb
+JWT_SECRET=your-long-random-secret
 HOST=127.0.0.1
 PORT=3000
 ```
@@ -101,9 +104,9 @@ The API will be available at `http://127.0.0.1:3000`.
 |--------|-------------------|--------------------------|
 | POST   | `/posts`          | Create a new post        |
 | GET    | `/posts`          | Fetch all posts          |
-| GET    | `/posts/{id}`     | Fetch a single post      |
-| PUT    | `/posts/{id}`     | Update a post            |
-| DELETE | `/posts/{id}`     | Delete a post            |
+| GET    | `/posts/:id`      | Fetch a single post      |
+| PUT    | `/posts/:id`      | Update a post            |
+| DELETE | `/posts/:id`      | Delete a post            |
 | GET    | `/posts/search`   | Search posts by term     |
 
 ### Request Body — `PostRequest`

@@ -1,5 +1,5 @@
-use std::time::Duration;
 use sqlx::{PgPool, postgres::PgPoolOptions};
+use std::time::Duration;
 
 pub async fn init_db(database_url: &str) -> anyhow::Result<PgPool> {
     let pool = PgPoolOptions::new()

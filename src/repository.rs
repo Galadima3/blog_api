@@ -41,7 +41,11 @@ pub async fn list_all(pool: &PgPool) -> anyhow::Result<Vec<PostResult>> {
 }
 
 // Update Post (PUT)
-pub async fn update(pool: &PgPool, id: i32, req: &PostRequest) -> anyhow::Result<Option<PostResult>> {
+pub async fn update(
+    pool: &PgPool,
+    id: i32,
+    req: &PostRequest,
+) -> anyhow::Result<Option<PostResult>> {
     let post = sqlx::query_as::<_, PostResult>(
         r#"
         UPDATE posts
@@ -83,7 +87,8 @@ pub async fn search(pool: &PgPool, term: &str) -> anyhow::Result<Vec<PostResult>
             $1 = ANY(tags)
         ORDER BY created_at DESC
         "#,
-    ).bind(format!("%{}", term))
+    )
+    .bind(format!("%{}", term))
     .fetch_all(pool)
     .await?;
 
